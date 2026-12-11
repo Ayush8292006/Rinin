@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { unstable_noStore as noStore } from "next/cache";
 import { ArrowRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { HeroSlider } from "@/components/HeroSlider";
@@ -13,6 +14,7 @@ import {
 import { getWhatsAppUrl, socialConfig } from "@/config/social";
 
 export default async function HomePage() {
+  noStore();
   const [categories, featuredProducts] = await Promise.all([
     prisma.category.findMany({
       where: { published: true },
