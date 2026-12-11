@@ -25,7 +25,7 @@ export function HomeClientMotion() {
 
     // Lenis smooth scroll synced with GSAP ticker
     const lenis = new Lenis({
-      lerp: 0.08,
+      lerp: 0.14,
       smoothWheel: true,
     });
 
@@ -71,15 +71,15 @@ export function HomeClientMotion() {
       gsap.utils.toArray<HTMLElement>(".gsap-reveal-line").forEach((el) => {
         gsap.fromTo(
           el,
-          { yPercent: 105, opacity: 0 },
+          { yPercent: 100, opacity: 0 },
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.9,
-            ease: "expo.out",
+            duration: 0.55,
+            ease: "power3.out",
             scrollTrigger: {
               trigger: el,
-              start: "top 88%",
+              start: "top 92%",
               once: true,
             },
           }
@@ -92,17 +92,17 @@ export function HomeClientMotion() {
         if (cards.length === 0) return;
         gsap.fromTo(
           cards,
-          { y: 36, opacity: 0, scale: 0.97 },
+          { y: 24, opacity: 0, scale: 0.98 },
           {
             y: 0,
             opacity: 1,
             scale: 1,
-            duration: 0.75,
-            stagger: 0.08,
+            duration: 0.5,
+            stagger: 0.04,
             ease: "power3.out",
             scrollTrigger: {
               trigger: grid,
-              start: "top 84%",
+              start: "top 90%",
               once: true,
             },
           }
