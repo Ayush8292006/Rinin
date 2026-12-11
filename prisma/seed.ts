@@ -25,7 +25,7 @@ async function main() {
       slug: "bedsheets",
       description:
         "Stonewashed 180 GSM pure flax flat and fitted sheets woven for year-round Indian climates.",
-      image: "/images/cat-bedsheets.svg",
+      image: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80",
       sortOrder: 1,
     },
     {
@@ -33,7 +33,7 @@ async function main() {
       slug: "bath-linen",
       description:
         "High-absorbency waffle and huckaback linen bath towels, hand towels, and bath mats.",
-      image: "/images/cat-bath.svg",
+      image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80",
       sortOrder: 2,
     },
     {
@@ -41,7 +41,7 @@ async function main() {
       slug: "duvets-covers",
       description:
         "Breathable flax duvet covers with concealed coconut-shell button closures and corner ties.",
-      image: "/images/cat-duvets.svg",
+      image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80",
       sortOrder: 3,
     },
     {
@@ -49,7 +49,7 @@ async function main() {
       slug: "quilts-dohars",
       description:
         "Hand-tufted linen-cotton quilts and three-layer summer dohars crafted for quiet rest.",
-      image: "/images/cat-quilts.svg",
+      image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80",
       sortOrder: 4,
     },
     {
@@ -57,7 +57,7 @@ async function main() {
       slug: "pillows-shams",
       description:
         "Envelope-closure linen pillowcases and flanged shams in earthy, garment-dyed tones.",
-      image: "/images/cat-pillows.svg",
+      image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=900&q=80",
       sortOrder: 5,
     },
     {
@@ -65,7 +65,7 @@ async function main() {
       slug: "cushions-throws",
       description:
         "Slub-textured accent cushion covers and fringed bed throws for living spaces and suites.",
-      image: "/images/cat-cushions.svg",
+      image: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80",
       sortOrder: 6,
     },
     {
@@ -73,7 +73,7 @@ async function main() {
       slug: "room-table-linen",
       description:
         "Sheer linen drapery panels, table runners, and dining napkins for residences and hotels.",
-      image: "/images/cat-table.svg",
+      image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80",
       sortOrder: 7,
     },
   ];
@@ -344,6 +344,17 @@ async function main() {
         data: {
           ...productFields,
           variants: { create: variants },
+        },
+      });
+    } else {
+      await prisma.product.update({
+        where: { id: existing.id },
+        data: {
+          imagesJson: JSON.stringify([
+            categoriesData.find((c) => categories[c.slug] === p.categoryId)
+              ?.image ||
+              "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80",
+          ]),
         },
       });
     }
