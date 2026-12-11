@@ -57,7 +57,7 @@ export default async function HomePage() {
       </section>
 
       {/* 3. EDITORIAL INTRO */}
-      <section className="py-20 sm:py-28 px-5 sm:px-8 max-w-7xl mx-auto">
+      <section className="py-12 sm:py-24 px-5 sm:px-8 max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-5">
             <p className="text-[11px] uppercase tracking-[0.24em] text-terracotta font-semibold">
@@ -106,7 +106,7 @@ export default async function HomePage() {
       </section>
 
       {/* 4. COLLECTION SHOWCASE */}
-      <section className="bg-sand-light/40 py-20 sm:py-24 px-5 sm:px-8">
+      <section className="bg-sand-light/40 py-12 sm:py-24 px-5 sm:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-end justify-between gap-4 mb-10">
             <div>
@@ -155,7 +155,7 @@ export default async function HomePage() {
       </section>
 
       {/* 5. BEST SELLERS */}
-      <section className="py-20 sm:py-28 px-5 sm:px-8 max-w-7xl mx-auto">
+      <section className="py-12 sm:py-24 px-5 sm:px-8 max-w-7xl mx-auto">
         <div className="flex items-end justify-between gap-4 mb-10">
           <div>
             <p className="text-[11px] uppercase tracking-[0.24em] text-terracotta font-semibold">

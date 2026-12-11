@@ -143,8 +143,57 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
       </div>
 
       <div className="grid lg:grid-cols-12 gap-10 items-start">
-        {/* LEFT SIDEBAR FILTERS */}
-        <aside className="lg:col-span-3 space-y-7 lg:sticky lg:top-28">
+        {/* LEFT SIDEBAR FILTERS (Collapsible on Mobile, Sticky on Desktop) */}
+        <aside className="lg:col-span-3 lg:sticky lg:top-28">
+          <details className="lg:hidden rounded-2xl bg-sand-light/60 border border-espresso/10 p-4 mb-2">
+            <summary className="text-xs uppercase tracking-[0.18em] font-semibold text-espresso cursor-pointer">
+              Filter by Category, Price &amp; GSM
+            </summary>
+            <div className="mt-4 space-y-4">
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href={buildUrl({ category: undefined })}
+                  className={`px-3 py-1.5 rounded-full text-xs ${
+                    !activeCategory ? "bg-espresso text-ivory" : "bg-ivory text-espresso"
+                  }`}
+                >
+                  All
+                </Link>
+                {categories.map((cat) => (
+                  <Link
+                    key={cat.id}
+                    href={buildUrl({ category: cat.slug })}
+                    className={`px-3 py-1.5 rounded-full text-xs ${
+                      activeCategory === cat.slug
+                        ? "bg-espresso text-ivory"
+                        : "bg-ivory text-espresso"
+                    }`}
+                  >
+                    {cat.name}
+                  </Link>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { key: "under-2500", label: "Under ₹2,500" },
+                  { key: "2500-6000", label: "₹2,500–₹6,000" },
+                  { key: "above-6000", label: "Above ₹6,000" },
+                ].map((p) => (
+                  <Link
+                    key={p.key}
+                    href={buildUrl({ price: priceFilter === p.key ? undefined : p.key })}
+                    className={`px-3 py-1.5 rounded-full text-xs ${
+                      priceFilter === p.key ? "bg-terracotta text-ivory" : "bg-ivory text-espresso"
+                    }`}
+                  >
+                    {p.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </details>
+
+          <div className="hidden lg:block space-y-7">
           {/* Categories */}
           <div>
             <h2 className="text-[11px] uppercase tracking-[0.2em] text-espresso/60 font-semibold mb-3">
@@ -247,6 +296,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
               <span>In Stock Only</span>
               <span>{inStockOnly ? "ON" : "OFF"}</span>
             </Link>
+          </div>
           </div>
         </aside>
 

@@ -53,7 +53,7 @@ export function HeroSlider() {
 
   return (
     <div className="relative w-full bg-ivory overflow-visible">
-      <section className="relative w-full h-[88vh] min-h-[600px] md:min-h-[680px] rounded-b-[2rem] sm:rounded-b-[2.75rem] md:rounded-b-[3.5rem] overflow-hidden bg-espresso select-none shadow-espresso z-10">
+      <section className="relative w-full h-[82vh] sm:h-[88vh] min-h-[520px] md:min-h-[680px] rounded-b-[1.75rem] sm:rounded-b-[2.75rem] md:rounded-b-[3.5rem] overflow-hidden bg-espresso select-none shadow-espresso z-10">
         {SLIDES.map((s, idx) => (
           <img
             key={s.id}
