@@ -110,7 +110,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   return (
     <>
       <HomeClientMotion />
-      <div className="pt-28 sm:pt-36 pb-24 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div className="pt-28 sm:pt-36 pb-24 px-4 sm:px-8 max-w-7xl mx-auto overflow-x-hidden">
       {/* Top Editorial Banner */}
       <div className="pb-10 mb-10 border-b border-espresso/10 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="max-w-2xl">
@@ -265,11 +265,11 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         {/* RIGHT PRODUCT GRID */}
         <div className="lg:col-span-9">
           {/* Sort Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-7 pb-4 border-b border-espresso/10">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-7 pb-4 border-b border-espresso/10">
             <p className="text-xs text-espresso/65">
               {query ? `Search: "${query}"` : "Curated in small batches"}
             </p>
-            <div className="flex items-center gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="uppercase tracking-[0.16em] text-espresso/55">
                 Sort:
               </span>
@@ -282,7 +282,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                 <Link
                   key={s.key}
                   href={buildUrl({ sort: s.key === "featured" ? undefined : s.key })}
-                  className={`px-3.5 py-1.5 rounded-full border transition-colors ${
+                  className={`px-3 py-1.5 rounded-full border whitespace-nowrap transition-colors ${
                     sort === s.key
                       ? "border-espresso bg-espresso text-ivory"
                       : "border-espresso/15 text-espresso/75 hover:border-espresso/40"
@@ -310,7 +310,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
               </Link>
             </div>
           ) : (
-            <div className="gsap-stagger-grid grid grid-cols-2 md:grid-cols-3 gap-5 sm:gap-7">
+            <div className="gsap-stagger-grid grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-7">
               {sortedProducts.map((product) => {
                 const images = JSON.parse(product.imagesJson || "[]") as string[];
                 const firstVariant = product.variants[0];
@@ -320,7 +320,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                   <Link
                     key={product.id}
                     href={`/shop/${product.slug}`}
-                    className="gsap-stagger-card cursor-view group block"
+                    className="gsap-stagger-card cursor-view group block min-w-0"
                   >
                     <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-sand-light mb-3.5 shadow-rinen-card group-hover:shadow-rinen-card-hover transition-all duration-300">
                       <img
