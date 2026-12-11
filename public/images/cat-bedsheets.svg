@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#EAE0D2"/>
+  <rect x="48" y="48" width="704" height="904" rx="320" fill="#D4C0A8" opacity="0.45"/>
+  <rect x="80" y="80" width="640" height="840" rx="280" fill="none" stroke="#B49A69" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <text x="400" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#352722">Bedsheets</text>
+  <text x="400" y="525" text-anchor="middle" font-family="sans-serif" font-size="18" letter-spacing="4" fill="#884C42">180 GSM FLAX</text>
+  <text x="400" y="860" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="3" fill="#352722" opacity="0.55">RINEN ATELIER PLACEHOLDER</text>
+</svg>
